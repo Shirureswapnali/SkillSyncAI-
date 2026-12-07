@@ -7,6 +7,7 @@ import {
   Route,
   Navigate
 } from "react-router-dom";
+
 import {
   QueryClient,
   QueryClientProvider
@@ -26,12 +27,10 @@ import Messages from "./pages/Messages";
 import Developers from "./pages/Developers";
 import Settings from "./pages/Settings";
 import Reviews from "./pages/Reviews";
+
 import Login from "./pages/Login";
-<<<<<<< HEAD
 import Register from "./pages/Register";
-=======
 import LoginAlternative from "./pages/LoginAlternative";
->>>>>>> origin/feature/login-page
 
 const qc = new QueryClient({
   defaultOptions: {
@@ -70,12 +69,16 @@ function App() {
       <AppProvider>
         <Routes>
           <Route path="/" element={<Home />} />
+
           <Route path="/login" element={<Login />} />
-<<<<<<< HEAD
+
           <Route path="/register" element={<Register />} />
-=======
-          <Route path="/login-alternative" element={<LoginAlternative />} />
->>>>>>> origin/feature/login-page
+
+          <Route
+            path="/login-alternative"
+            element={<LoginAlternative />}
+          />
+
           <Route path="/*" element={<Protected />} />
         </Routes>
       </AppProvider>

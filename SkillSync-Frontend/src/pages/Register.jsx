@@ -2,7 +2,7 @@
 import "./Register.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
+import { Link } from "react-router-dom";
 function Register() {
   const [role, setRole] = useState("");
   const [message, setMessage] = useState("");
