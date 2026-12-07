@@ -1,5 +1,7 @@
+
 import "./Register.css";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Register() {
   const [role, setRole] = useState("");
@@ -54,10 +56,15 @@ function Register() {
   return (
     <main className="page">
       <section className="register-card">
-        <div className="logo">SkillSync <span>AI</span></div>
+
+        <div className="logo">
+          SkillSync <span>AI</span>
+        </div>
 
         <h1>Create Your Account</h1>
-        <p className="subtitle">Connect talent with opportunity.</p>
+        <p className="subtitle">
+          Connect talent with opportunity.
+        </p>
 
         <h3>Select your role</h3>
 
@@ -91,51 +98,129 @@ function Register() {
 
         {role && (
           <form onSubmit={handleSubmit}>
+
             <h2>{role} Registration</h2>
 
             <label>Username</label>
-            <input name="username" placeholder="Enter username" value={formData.username} onChange={handleChange} required />
+            <input
+              name="username"
+              placeholder="Enter username"
+              value={formData.username}
+              onChange={handleChange}
+              required
+            />
 
             <label>Email Address</label>
-            <input name="email" type="email" placeholder="Enter email" value={formData.email} onChange={handleChange} required />
+            <input
+              name="email"
+              type="email"
+              placeholder="Enter email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
 
             <label>Password</label>
-            <input name="password" type="password" placeholder="Minimum 6 characters" value={formData.password} onChange={handleChange} required />
+            <input
+              name="password"
+              type="password"
+              placeholder="Minimum 6 characters"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
 
             <label>Confirm Password</label>
-            <input name="confirmPassword" type="password" placeholder="Confirm password" value={formData.confirmPassword} onChange={handleChange} required />
+            <input
+              name="confirmPassword"
+              type="password"
+              placeholder="Confirm password"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              required
+            />
 
             <label>Phone Number</label>
-            <input name="phone" type="tel" placeholder="10-digit phone number" value={formData.phone} onChange={handleChange} required />
+            <input
+              name="phone"
+              type="tel"
+              placeholder="10-digit phone number"
+              value={formData.phone}
+              onChange={handleChange}
+              required
+            />
 
             {role === "Client" && (
               <>
                 <h3>Company Details</h3>
+
                 <label>Company Name</label>
-                <input name="companyName" placeholder="Enter company name" value={formData.companyName} onChange={handleChange} required />
+                <input
+                  name="companyName"
+                  placeholder="Enter company name"
+                  value={formData.companyName}
+                  onChange={handleChange}
+                  required
+                />
 
                 <label>Industry</label>
-                <input name="industry" placeholder="e.g. IT, Healthcare" value={formData.industry} onChange={handleChange} required />
+                <input
+                  name="industry"
+                  placeholder="e.g. IT, Healthcare"
+                  value={formData.industry}
+                  onChange={handleChange}
+                  required
+                />
 
                 <label>Project Type</label>
-                <input name="projectType" placeholder="e.g. Web Development" value={formData.projectType} onChange={handleChange} required />
+                <input
+                  name="projectType"
+                  placeholder="e.g. Web Development"
+                  value={formData.projectType}
+                  onChange={handleChange}
+                  required
+                />
 
                 <label>Project Budget</label>
-                <input name="budget" placeholder="Enter your budget" value={formData.budget} onChange={handleChange} required />
+                <input
+                  name="budget"
+                  placeholder="Enter your budget"
+                  value={formData.budget}
+                  onChange={handleChange}
+                  required
+                />
 
                 <label>Project Description</label>
-                <textarea name="projectDescription" placeholder="Describe your project" value={formData.projectDescription} onChange={handleChange} required />
+                <textarea
+                  name="projectDescription"
+                  placeholder="Describe your project"
+                  value={formData.projectDescription}
+                  onChange={handleChange}
+                  required
+                />
               </>
             )}
 
             {role === "Developer" && (
               <>
                 <h3>Developer Details</h3>
+
                 <label>Technical Skills</label>
-                <input name="skills" placeholder="React, JavaScript, Python..." value={formData.skills} onChange={handleChange} required />
+                <input
+                  name="skills"
+                  placeholder="React, JavaScript, Python..."
+                  value={formData.skills}
+                  onChange={handleChange}
+                  required
+                />
 
                 <label>Experience Level</label>
-                <select name="experience" value={formData.experience} onChange={handleChange} required>
+                <select
+                  name="experience"
+                  value={formData.experience}
+                  onChange={handleChange}
+                  required
+                >
                   <option value="">Select experience</option>
                   <option>Beginner</option>
                   <option>Intermediate</option>
@@ -143,13 +228,31 @@ function Register() {
                 </select>
 
                 <label>Portfolio URL</label>
-                <input name="portfolio" type="url" placeholder="https://yourportfolio.com" value={formData.portfolio} onChange={handleChange} />
+                <input
+                  name="portfolio"
+                  type="url"
+                  placeholder="https://yourportfolio.com"
+                  value={formData.portfolio}
+                  onChange={handleChange}
+                />
 
                 <label>GitHub URL</label>
-                <input name="github" type="url" placeholder="https://github.com/username" value={formData.github} onChange={handleChange} />
+                <input
+                  name="github"
+                  type="url"
+                  placeholder="https://github.com/username"
+                  value={formData.github}
+                  onChange={handleChange}
+                />
 
                 <label>Professional Bio</label>
-                <textarea name="bio" placeholder="Tell us about yourself" value={formData.bio} onChange={handleChange} required />
+                <textarea
+                  name="bio"
+                  placeholder="Tell us about yourself"
+                  value={formData.bio}
+                  onChange={handleChange}
+                  required
+                />
               </>
             )}
 
@@ -157,9 +260,21 @@ function Register() {
               Create Account
             </button>
 
-            {message && <p className="message">{message}</p>}
+            {message && (
+              <p className="message">{message}</p>
+            )}
+
           </form>
         )}
+
+        {/* Login link outside registration form */}
+        <div className="login-link">
+          <p>
+            Already registered?{" "}
+            <Link to="/login">Login</Link>
+          </p>
+        </div>
+
       </section>
     </main>
   );
