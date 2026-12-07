@@ -27,6 +27,7 @@ import Developers from "./pages/Developers";
 import Settings from "./pages/Settings";
 import Reviews from "./pages/Reviews";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 const qc = new QueryClient({
   defaultOptions: {
@@ -66,6 +67,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/*" element={<Protected />} />
         </Routes>
       </AppProvider>
