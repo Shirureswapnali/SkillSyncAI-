@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
 # Dependencies and build output
+>>>>>>> origin/feature/login-page
 node_modules/
 dist/
 dist-ssr/
@@ -6,8 +10,12 @@ dist-ssr/
 # Environment variables
 .env
 .env.local
+<<<<<<< HEAD
+=======
+=======
 *.local
 
+>>>>>>> origin/feature/login-page
 # Logs
 logs/
 *.log
@@ -26,4 +34,9 @@ lerna-debug.log*
 *.ntvs*
 *.njsproj
 *.sln
+<<<<<<< HEAD
 *.sw?
+>>>>>>> origin/registration-page
+=======
+*.sw?
+>>>>>>> origin/feature/login-page

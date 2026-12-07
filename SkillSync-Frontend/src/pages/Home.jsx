@@ -91,14 +91,14 @@ export default function Home() {
 
           <div className="home-nav-actions">
             <Link to="/login" className="home-login-btn">Login</Link>
-            <a href="#join" className="home-primary-btn">
+            <Link to="/register" className="home-primary-btn">
               Get Started <ArrowRight size={16} />
-            </a>
+            </Link>
           </div>
 
-          <a href="#join" className="home-mobile-menu" aria-label="Get started">
+          <Link to="/register" className="home-mobile-menu" aria-label="Get started">
             <Menu size={23} />
-          </a>
+          </Link>
         </div>
       </header>
 
@@ -123,9 +123,9 @@ export default function Home() {
             </p>
 
             <div className="home-hero-actions">
-              <a href="#join" className="home-primary-btn home-large-btn">
+              <Link to="/register" className="home-primary-btn home-large-btn">
                 Explore SkillSync <ArrowRight size={18} />
-              </a>
+              </Link>
               <a href="#about" className="home-outline-btn">
                 Discover More
               </a>
@@ -331,9 +331,9 @@ export default function Home() {
               <li><CheckCircle2/> Evaluate trust and project risks</li>
               <li><CheckCircle2/> Manage projects in one place</li>
             </ul>
-            <a href="#join" className="home-benefit-link">
+            <Link to="/register" className="home-benefit-link">
               Explore as a Client <ArrowRight size={17}/>
-            </a>
+            </Link>
           </div>
 
           <div className="home-benefit-card developer-card">
@@ -350,9 +350,9 @@ export default function Home() {
               <li><CheckCircle2/> Get intelligent bidding insights</li>
               <li><CheckCircle2/> Build your professional reputation</li>
             </ul>
-            <a href="#join" className="home-benefit-link">
+            <Link to="/register" className="home-benefit-link">
               Explore as a Developer <ArrowRight size={17}/>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -370,9 +370,9 @@ export default function Home() {
             <Link to="/login" className="home-join-login">
               Login to SkillSync <ArrowRight size={17}/>
             </Link>
-            <span className="home-register-note">
-              New to SkillSync? Registration coming soon.
-            </span>
+            <Link to="/register" className="home-register-note">
+              New to SkillSync? Create your account today.
+            </Link>
           </div>
         </div>
         <div className="home-join-decoration"><BrainCircuit size={130}/></div>
@@ -399,7 +399,7 @@ export default function Home() {
           <div className="home-footer-links">
             <strong>Get started</strong>
             <Link to="/login">Login</Link>
-            <a href="#join">Registration</a>
+            <Link to="/register">Registration</Link>
             <a href="#benefits">For clients & developers</a>
           </div>
         </div>

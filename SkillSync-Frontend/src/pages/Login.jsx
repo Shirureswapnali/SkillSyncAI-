@@ -1,2 +1,86 @@
-import {useState} from 'react';import {Navigate,useNavigate} from 'react-router-dom';import {BriefcaseBusiness,LockKeyhole,Mail,Zap} from 'lucide-react';import {useApp} from '../context/AppContext';
-export default function Login(){const {user,setRole,setUserId}=useApp();const nav=useNavigate();const [email,setEmail]=useState(user.email);const [role,setR]=useState('Client');if(localStorage.getItem('skillsync_logged_in'))return <Navigate to="/" replace/>;const submit=e=>{e.preventDefault();setRole(role);setUserId(role==='Client'?'client-1':'dev-1');localStorage.setItem('skillsync_logged_in','1');nav('/')};return <div className="grid min-h-screen place-items-center bg-[#172a26] p-4"><div className="card w-full max-w-md p-7"><div className="mb-7 flex items-center gap-2"><div className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-500 text-white"><Zap size={18} fill="currentColor"/></div><b className="text-xl">SkillSync AI</b></div><h1 className="text-2xl font-black">Welcome back</h1><p className="mt-1 text-sm text-slate-500">Demo frontend · backend-ready API integration</p><form onSubmit={submit} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Email<div className="relative mt-1"><Mail size={15} className="absolute left-3 top-3 text-slate-400"/><input className="input pl-9" value={email} onChange={e=>setEmail(e.target.value)}/></div></label><label className="block text-xs font-bold text-slate-600">Password<div className="relative mt-1"><LockKeyhole size={15} className="absolute left-3 top-3 text-slate-400"/><input className="input pl-9" type="password" defaultValue="demo123"/></div></label><div className="grid grid-cols-2 gap-2"><button type="button" onClick={()=>setR('Client')} className={`btn ${role==='Client'?'btn-primary':'btn-secondary'}`}><BriefcaseBusiness size={15}/>Client</button><button type="button" onClick={()=>setR('Developer')} className={`btn ${role==='Developer'?'btn-primary':'btn-secondary'}`}>Developer</button></div><button className="btn btn-primary w-full">Sign in to demo</button></form><div className="mt-5 rounded-xl bg-slate-50 p-3 text-xs text-slate-500">No backend is required for this frontend build. Authentication is represented locally and the Axios client is ready for JWT + bcrypt FastAPI integration.</div></div></div>}
+
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import "./Login.css";
+
+function Login() {
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    setError("");
+
+    if (!email || !password) {
+      setError("Please enter your email and password.");
+      return;
+    }
+
+    // Demo login: replace with backend authentication later.
+    localStorage.setItem("skillsync_logged_in", "true");
+    localStorage.setItem("skillsync_user_email", email);
+
+    navigate("/overview");
+  };
+
+  return (
+    <div className="login-page">
+      <div className="login-card">
+        <h1>Welcome Back!</h1>
+        <p className="login-subtitle">
+          Login to continue your SkillSync journey.
+        </p>
+
+        <form onSubmit={handleLogin}>
+          <div className="login-field">
+            <label>Email Address</label>
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="login-field">
+            <label>Password</label>
+            <div className="password-wrapper">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+
+              <button
+                type="button"
+                className="toggle-password"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+          </div>
+
+          {error && <p className="login-error">{error}</p>}
+
+          <button type="submit" className="login-submit">
+            Login
+          </button>
+        </form>
+
+        <div className="register-link">
+          Don't have an account? <Link to="/register">Register</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Login;

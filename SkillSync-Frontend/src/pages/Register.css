@@ -1,0 +1,200 @@
+
+.page,
+.page * {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+  background: #172d28;
+  color: #253b33;
+  font-family: Arial, sans-serif;
+}
+
+.page .register-card {
+  width: 100%;
+  max-width: 540px;
+  background: #fffefa;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.page .logo {
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+  color: #193c30;
+  margin-bottom: 22px;
+}
+
+.page .logo span {
+  color: #198365;
+}
+
+.page h1 {
+  text-align: center;
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.page .subtitle {
+  text-align: center;
+  color: #718078;
+  margin-bottom: 30px;
+}
+
+.page h3 {
+  font-size: 16px;
+  margin: 22px 0 13px;
+}
+
+.page .role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.page .role {
+  background: #f4f7f3;
+  border: 2px solid #dce6df;
+  padding: 20px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #254337;
+  transition: 0.2s;
+}
+
+.page .role:hover,
+.page .role.active {
+  border-color: #198365;
+  background: #eaf5ef;
+}
+
+.page .role span {
+  font-size: 30px;
+}
+
+.page .role strong {
+  font-size: 17px;
+}
+
+.page .role small {
+  color: #718078;
+  font-size: 12px;
+  text-align: center;
+}
+
+.page form {
+  margin-top: 28px;
+  border-top: 1px solid #e2e9e3;
+  padding-top: 22px;
+}
+
+.page form h2 {
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+
+.page label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 15px 0 7px;
+}
+
+.page input,
+.page select,
+.page textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d4ded6;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background: white;
+  color: #253b33;
+}
+
+.page input:focus,
+.page select:focus,
+.page textarea:focus {
+  border-color: #198365;
+  box-shadow: 0 0 0 3px rgba(25, 131, 101, 0.1);
+}
+
+.page textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.page .submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: #198365;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 25px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.page .submit-btn:hover {
+  background: #12684f;
+}
+
+.page .message {
+  margin-top: 15px;
+  text-align: center;
+  color: #198365;
+  font-weight: bold;
+}
+
+@media (max-width: 500px) {
+  .page .register-card {
+    padding: 25px 20px;
+  }
+
+  .page h1 {
+    font-size: 24px;
+  }
+
+  .page .role-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.login-link {
+  text-align: center;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.login-link p {
+  margin: 0;
+  color: #555;
+}
+
+.login-link a {
+  color: #6c63ff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
