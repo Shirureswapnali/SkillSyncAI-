@@ -3,7 +3,7 @@ import {
   NavLink,
   useLocation,
   useNavigate
-} from 'react-router-dom';
+} from "react-router-dom";
 
 import {
   Activity,
@@ -16,40 +16,72 @@ import {
   MessageSquare,
   Settings2,
   Sparkles,
-  Target,
   Users,
   X,
   Zap,
-  Star
-} from 'lucide-react';
+  Star,
+  LogOut
+} from "lucide-react";
 
-import { useState } from 'react';
-import { useApp } from '../context/AppContext';
-
-const items = [
-  ['/overview', 'Overview', LayoutDashboard],
-  ['/projects', 'Projects', FolderKanban],
-  ['/bids', 'Proposals', FileCheck2],
-  ['/messages', 'Messages', MessageSquare],
-  ['/developers', 'Developers', Users],
-  ['/reviews', 'Reviews', Star],
-  ['/settings', 'Settings', Settings2]
-];
+import { useState } from "react";
+import { useApp } from "../context/AppContext";
 
 export default function Layout({ children }) {
   const [open, setOpen] = useState(false);
 
   const location = useLocation();
-  const { role, setRole, user } = useApp();
-  const nav = useNavigate();
+  const navigate = useNavigate();
 
-  // Breadcrumb page name
-  const currentPage = location.pathname === '/overview'
-    ? 'Overview'
-    : location.pathname.startsWith('/projects/')
-      ? 'Project Details'
-      : items.find(([path]) => path === location.pathname)?.[1]
-        || 'Workspace';
+  const { role, user } = useApp();
+
+  // Client navigation
+  const clientItems = [
+    ["/overview", "Overview", LayoutDashboard],
+    ["/projects", "Projects", FolderKanban],
+    ["/messages", "Messages", MessageSquare],
+    ["/developers", "Developers", Users],
+    ["/reviews", "Reviews", Star],
+    ["/settings", "Settings", Settings2]
+  ];
+
+  // Developer navigation
+  const developerItems = [
+    ["/overview", "Overview", LayoutDashboard],
+    ["/projects", "Find Projects", FolderKanban],
+    ["/bids", "My Proposals", FileCheck2],
+    ["/messages", "Messages", MessageSquare],
+    ["/reviews", "Reviews", Star],
+    ["/settings", "Settings", Settings2]
+  ];
+
+  // Select navigation according to registered role
+  const items =
+    role === "Client"
+      ? clientItems
+      : role === "Developer"
+        ? developerItems
+        : [];
+
+  // Current page name
+  const currentPage =
+    location.pathname === "/overview"
+      ? "Overview"
+      : location.pathname.startsWith("/projects/")
+        ? "Project Details"
+        : items.find(([path]) => path === location.pathname)?.[1]
+          || "Workspace";
+
+  // Logout
+  const handleLogout = () => {
+    localStorage.removeItem("skillsync_logged_in");
+    localStorage.removeItem("skillsync_user_email");
+    localStorage.removeItem("skillsync-role");
+    localStorage.removeItem("skillsync-user");
+
+    navigate("/login", { replace: true });
+  };
+
+  const userName = user?.name || "User";
 
   return (
     <div className="app-bg min-h-screen">
@@ -57,7 +89,7 @@ export default function Layout({ children }) {
       {/* SIDEBAR */}
       <aside
         className={`sidebar fixed inset-y-0 left-0 z-40 flex flex-col border-r border-slate-700 bg-[#172a26] p-4 text-white ${
-          open ? 'open' : ''
+          open ? "open" : ""
         }`}
       >
 
@@ -68,7 +100,9 @@ export default function Layout({ children }) {
             <Zap size={17} fill="currentColor" />
           </div>
 
-          <b className="text-lg tracking-tight">SkillSync</b>
+          <b className="text-lg tracking-tight">
+            SkillSync
+          </b>
 
           <span className="rounded bg-emerald-400 px-1 text-[9px] font-black text-[#172a26]">
             AI
@@ -80,6 +114,26 @@ export default function Layout({ children }) {
           >
             <X size={19} />
           </button>
+
+        </div>
+
+        {/* ROLE INFORMATION */}
+        <div className="mb-5 rounded-lg border border-emerald-400/20 bg-emerald-400/10 p-3">
+
+          <div className="text-[10px] font-bold tracking-widest text-emerald-300">
+            CURRENT WORKSPACE
+          </div>
+
+          <div className="mt-1 text-sm font-bold">
+            {role}
+          </div>
+
+          <div className="mt-1 text-[10px] text-white/50">
+            {role === "Client"
+              ? "Hire talented developers"
+              : "Find projects and opportunities"}
+          </div>
+
         </div>
 
         {/* NAVIGATION */}
@@ -89,36 +143,34 @@ export default function Layout({ children }) {
 
         <nav className="space-y-1">
 
-          {items
-            .filter(([, label]) =>
-              label !== 'Proposals' || role === 'Developer'
-            )
-            .map(([to, label, Icon]) => (
+          {items.map(([to, label, Icon]) => (
 
-              <NavLink
-                key={to}
-                to={to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold ${
-                    isActive
-                      ? 'bg-white/10 text-white shadow-[inset_3px_0_#4ade80]'
-                      : 'text-white/60 hover:bg-white/5 hover:text-white'
-                  }`
-                }
-              >
-                <Icon size={17} />
+            <NavLink
+              key={to}
+              to={to}
+              onClick={() => setOpen(false)}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold ${
+                  isActive
+                    ? "bg-white/10 text-white shadow-[inset_3px_0_#4ade80]"
+                    : "text-white/60 hover:bg-white/5 hover:text-white"
+                }`
+              }
+            >
 
-                {label}
+              <Icon size={17} />
 
-                {label === 'Messages' && (
-                  <span className="ml-auto rounded bg-emerald-400 px-1.5 text-[10px] text-[#172a26]">
-                    3
-                  </span>
-                )}
+              {label}
 
-              </NavLink>
-            ))}
+              {label === "Messages" && (
+                <span className="ml-auto rounded bg-emerald-400 px-1.5 text-[10px] text-[#172a26]">
+                  3
+                </span>
+              )}
+
+            </NavLink>
+
+          ))}
 
         </nav>
 
@@ -126,7 +178,11 @@ export default function Layout({ children }) {
         <div className="mt-auto rounded-xl border border-white/10 bg-white/5 p-3">
 
           <div className="flex items-center gap-2 text-xs">
-            <Activity size={14} className="text-emerald-300" />
+            <Activity
+              size={14}
+              className="text-emerald-300"
+            />
+
             Systems operational
           </div>
 
@@ -140,24 +196,32 @@ export default function Layout({ children }) {
         <div className="mt-3 flex items-center gap-2 border-t border-white/10 pt-3">
 
           <div className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-300/20 text-xs font-bold text-emerald-200">
-            {user.name
-              .split(' ')
-              .map(x => x[0])
-              .join('')
+            {userName
+              .split(" ")
+              .map((x) => x[0])
+              .join("")
               .slice(0, 2)}
           </div>
 
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
 
             <div className="truncate text-xs font-bold">
-              {user.name}
+              {userName}
             </div>
 
             <div className="text-[10px] text-white/50">
-              {role} workspace
+              {role} account
             </div>
 
           </div>
+
+          <button
+            onClick={handleLogout}
+            title="Logout"
+            className="rounded-lg p-2 text-white/60 hover:bg-white/10 hover:text-white"
+          >
+            <LogOut size={17} />
+          </button>
 
         </div>
 
@@ -166,7 +230,7 @@ export default function Layout({ children }) {
       {/* MAIN CONTENT */}
       <main className="main min-h-screen">
 
-        {/* TOP HEADER */}
+        {/* HEADER */}
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[#e5e0d5] bg-[#f7f5ef]/90 px-4 backdrop-blur md:px-8">
 
           <div className="flex items-center gap-3">
@@ -178,10 +242,10 @@ export default function Layout({ children }) {
               <Menu size={18} />
             </button>
 
-            {/* UPDATED BREADCRUMB */}
             <div className="text-sm text-slate-500">
               Workspace
               <span className="mx-2">/</span>
+
               <b className="text-slate-800">
                 {currentPage}
               </b>
@@ -192,55 +256,21 @@ export default function Layout({ children }) {
           {/* HEADER ACTIONS */}
           <div className="flex items-center gap-2">
 
-            {/* ROLE SWITCHER */}
-            <div className="hidden rounded-lg border border-[#ddd8ce] bg-white p-1 sm:flex">
-
-              <button
-                className={`rounded-md px-3 py-1.5 text-xs font-bold ${
-                  role === 'Client'
-                    ? 'bg-emerald-50 text-emerald-700'
-                    : ''
-                }`}
-                onClick={() => setRole('Client')}
-              >
-                <BriefcaseBusiness
-                  size={13}
-                  className="mr-1 inline"
-                />
-                Client
-              </button>
-
-              <button
-                className={`rounded-md px-3 py-1.5 text-xs font-bold ${
-                  role === 'Developer'
-                    ? 'bg-emerald-50 text-emerald-700'
-                    : ''
-                }`}
-                onClick={() => setRole('Developer')}
-              >
-                <Target
-                  size={13}
-                  className="mr-1 inline"
-                />
-                Developer
-              </button>
-
-            </div>
-
             <button className="btn btn-secondary !p-2">
               <Bell size={17} />
             </button>
 
             <button
               className="btn btn-primary"
-              onClick={() =>
-                nav(role === 'Client' ? '/projects' : '/projects')
-              }
+              onClick={() => navigate("/projects")}
             >
+
               <Sparkles size={15} />
 
               <span className="hidden sm:inline">
-                {role === 'Client' ? 'Post project' : 'Find work'}
+                {role === "Client"
+                  ? "Post Project"
+                  : "Find Work"}
               </span>
 
             </button>

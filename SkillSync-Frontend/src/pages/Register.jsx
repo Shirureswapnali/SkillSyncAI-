@@ -1,10 +1,16 @@
 
 import "./Register.css";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { api } from "../lib/api";
+
 function Register() {
+  const navigate = useNavigate();
+
   const [role, setRole] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   const [formData, setFormData] = useState({
     username: "",
@@ -31,25 +37,102 @@ function Register() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setMessage("");
+    setSuccess(false);
+
+    // Validate role.
+    if (role !== "Client" && role !== "Developer") {
+      setMessage("Please select a valid role.");
+      return;
+    }
+
+    // Validate passwords.
     if (formData.password !== formData.confirmPassword) {
       setMessage("Passwords do not match!");
       return;
     }
 
-    if (formData.password.length < 6) {
-      setMessage("Password must contain at least 6 characters.");
+    if (formData.password.length < 8) {
+      setMessage("Password must contain at least 8 characters.");
       return;
     }
 
+    // Validate phone.
     if (!/^\d{10}$/.test(formData.phone)) {
       setMessage("Enter a valid 10-digit phone number.");
       return;
     }
 
-    setMessage("Registration completed successfully!");
+    // Prepare common registration information.
+    const payload = {
+      username: formData.username.trim(),
+      email: formData.email.trim().toLowerCase(),
+      password: formData.password,
+      phone: formData.phone.trim(),
+      role: role
+    };
+
+    // Add Client-specific information.
+    if (role === "Client") {
+      payload.companyName = formData.companyName.trim();
+      payload.industry = formData.industry.trim();
+      payload.projectType = formData.projectType.trim();
+      payload.budget = formData.budget.trim();
+      payload.projectDescription =
+        formData.projectDescription.trim();
+    }
+
+    // Add Developer-specific information.
+    if (role === "Developer") {
+      payload.skills = formData.skills
+        .split(",")
+        .map((skill) => skill.trim())
+        .filter(Boolean);
+
+      payload.experienceLevel = formData.experience;
+      payload.portfolio = formData.portfolio.trim();
+      payload.github = formData.github.trim();
+      payload.bio = formData.bio.trim();
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await api.post(
+        "/auth/register",
+        payload
+      );
+
+      if (response.data.success) {
+        setSuccess(true);
+        setMessage(
+          `${role} registration successful! Please login.`
+        );
+
+        // Redirect to login after successful registration.
+        setTimeout(() => {
+          navigate("/login", { replace: true });
+        }, 1500);
+      } else {
+        setMessage(
+          response.data.message || "Registration failed."
+        );
+      }
+
+    } catch (err) {
+      const errorMessage =
+        err.response?.data?.message ||
+        err.response?.data?.msg ||
+        "Unable to connect to the server. Please try again.";
+
+      setMessage(errorMessage);
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -61,16 +144,20 @@ function Register() {
         </div>
 
         <h1>Create Your Account</h1>
+
         <p className="subtitle">
           Connect talent with opportunity.
         </p>
 
         <h3>Select your role</h3>
 
+        {/* Role Selection */}
         <div className="role-options">
+
           <button
             type="button"
             className={role === "Client" ? "role active" : "role"}
+            disabled={loading || success}
             onClick={() => {
               setRole("Client");
               setMessage("");
@@ -84,6 +171,7 @@ function Register() {
           <button
             type="button"
             className={role === "Developer" ? "role active" : "role"}
+            disabled={loading || success}
             onClick={() => {
               setRole("Developer");
               setMessage("");
@@ -93,8 +181,10 @@ function Register() {
             <strong>Developer</strong>
             <small>Showcase your skills</small>
           </button>
+
         </div>
 
+        {/* Registration Form */}
         {role && (
           <form onSubmit={handleSubmit}>
 
@@ -107,6 +197,7 @@ function Register() {
               value={formData.username}
               onChange={handleChange}
               required
+              disabled={loading || success}
             />
 
             <label>Email Address</label>
@@ -117,16 +208,19 @@ function Register() {
               value={formData.email}
               onChange={handleChange}
               required
+              disabled={loading || success}
             />
 
             <label>Password</label>
             <input
               name="password"
               type="password"
-              placeholder="Minimum 6 characters"
+              placeholder="Minimum 8 characters"
               value={formData.password}
               onChange={handleChange}
+              minLength={8}
               required
+              disabled={loading || success}
             />
 
             <label>Confirm Password</label>
@@ -137,6 +231,7 @@ function Register() {
               value={formData.confirmPassword}
               onChange={handleChange}
               required
+              disabled={loading || success}
             />
 
             <label>Phone Number</label>
@@ -147,8 +242,10 @@ function Register() {
               value={formData.phone}
               onChange={handleChange}
               required
+              disabled={loading || success}
             />
 
+            {/* Client Details */}
             {role === "Client" && (
               <>
                 <h3>Company Details</h3>
@@ -160,6 +257,7 @@ function Register() {
                   value={formData.companyName}
                   onChange={handleChange}
                   required
+                  disabled={loading || success}
                 />
 
                 <label>Industry</label>
@@ -169,6 +267,7 @@ function Register() {
                   value={formData.industry}
                   onChange={handleChange}
                   required
+                  disabled={loading || success}
                 />
 
                 <label>Project Type</label>
@@ -178,6 +277,7 @@ function Register() {
                   value={formData.projectType}
                   onChange={handleChange}
                   required
+                  disabled={loading || success}
                 />
 
                 <label>Project Budget</label>
@@ -187,6 +287,7 @@ function Register() {
                   value={formData.budget}
                   onChange={handleChange}
                   required
+                  disabled={loading || success}
                 />
 
                 <label>Project Description</label>
@@ -196,10 +297,12 @@ function Register() {
                   value={formData.projectDescription}
                   onChange={handleChange}
                   required
+                  disabled={loading || success}
                 />
               </>
             )}
 
+            {/* Developer Details */}
             {role === "Developer" && (
               <>
                 <h3>Developer Details</h3>
@@ -211,6 +314,7 @@ function Register() {
                   value={formData.skills}
                   onChange={handleChange}
                   required
+                  disabled={loading || success}
                 />
 
                 <label>Experience Level</label>
@@ -219,11 +323,12 @@ function Register() {
                   value={formData.experience}
                   onChange={handleChange}
                   required
+                  disabled={loading || success}
                 >
                   <option value="">Select experience</option>
-                  <option>Beginner</option>
-                  <option>Intermediate</option>
-                  <option>Expert</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Expert">Expert</option>
                 </select>
 
                 <label>Portfolio URL</label>
@@ -233,6 +338,7 @@ function Register() {
                   placeholder="https://yourportfolio.com"
                   value={formData.portfolio}
                   onChange={handleChange}
+                  disabled={loading || success}
                 />
 
                 <label>GitHub URL</label>
@@ -242,6 +348,7 @@ function Register() {
                   placeholder="https://github.com/username"
                   value={formData.github}
                   onChange={handleChange}
+                  disabled={loading || success}
                 />
 
                 <label>Professional Bio</label>
@@ -251,22 +358,41 @@ function Register() {
                   value={formData.bio}
                   onChange={handleChange}
                   required
+                  disabled={loading || success}
                 />
               </>
             )}
 
-            <button className="submit-btn" type="submit">
-              Create Account
+            {/* Submit Button */}
+            <button
+              className="submit-btn"
+              type="submit"
+              disabled={loading || success}
+            >
+              {loading
+                ? "Creating Account..."
+                : success
+                  ? "Account Created"
+                  : "Create Account"}
             </button>
 
+            {/* Status Message */}
             {message && (
-              <p className="message">{message}</p>
+              <p
+                className="message"
+                role="status"
+                style={{
+                  color: success ? "green" : "red"
+                }}
+              >
+                {message}
+              </p>
             )}
 
           </form>
         )}
 
-        {/* Login link outside registration form */}
+        {/* Login Link */}
         <div className="login-link">
           <p>
             Already registered?{" "}
