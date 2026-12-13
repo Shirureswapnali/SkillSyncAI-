@@ -1,0 +1,664 @@
+
+/* =====================================
+   CLIENT BIDDING DRAWER
+===================================== */
+
+/* BACKGROUND OVERLAY */
+
+.cbd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(10, 25, 20, 0.45);
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+/* MAIN DRAWER */
+
+.client-bidding-drawer {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+
+  width: 44%;
+  min-width: 370px;
+  max-width: 540px;
+  height: 100%;
+
+  background: #F3F6F4;
+  color: #172A26;
+
+  display: flex;
+  flex-direction: column;
+
+  border-left: 1px solid #DCE5DF;
+  box-shadow: -8px 0 25px rgba(23, 42, 38, 0.12);
+
+  overflow: hidden;
+
+  animation: cbdSlideIn 0.25s ease;
+}
+
+@keyframes cbdSlideIn {
+  from {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* HEADER */
+
+.cbd-header {
+  background: #172A26;
+  color: #FFFFFF;
+  padding: 20px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+.cbd-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cbd-header h2 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.cbd-header p {
+  font-size: 13px;
+  color: #E0EBE4;
+  margin: 9px 0 5px;
+}
+
+.cbd-project-id {
+  color: #B9CFC3;
+  font-size: 11px;
+}
+
+.cbd-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #244C3B;
+  color: #A5F0C5;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cbd-status.closed {
+  background: #563B36;
+  color: #FFD0C5;
+}
+
+.cbd-status-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #48D88E;
+  flex-shrink: 0;
+}
+
+.cbd-status.closed .cbd-status-dot {
+  background: #FF8D78;
+}
+
+.cbd-close {
+  border: none;
+  background: #2C443C;
+  color: #FFFFFF;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 23px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cbd-close:hover {
+  background: #3C5B4E;
+}
+
+/* SCROLLABLE CONTENT */
+
+.cbd-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 17px;
+}
+
+.cbd-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cbd-content::-webkit-scrollbar-thumb {
+  background: #A8B9AE;
+  border-radius: 10px;
+}
+
+/* AMOUNT CARDS */
+
+.cbd-amount-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.cbd-amount-card {
+  background: #FFFFFF;
+  border: 1px solid #DCE5DF;
+  border-radius: 11px;
+  padding: 14px;
+}
+
+.cbd-amount-card span {
+  color: #40534A;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.cbd-amount-card h3 {
+  color: #172A26;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 9px 0 0;
+}
+
+/* COUNTDOWN */
+
+.cbd-countdown {
+  margin-top: 13px;
+  padding: 16px;
+  background: #FFFFFF;
+  border: 1px solid #DCE5DF;
+  border-radius: 11px;
+  text-align: center;
+}
+
+.cbd-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #40534A;
+  letter-spacing: 1px;
+}
+
+.cbd-countdown h2 {
+  font-size: 29px;
+  color: #172A26;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 7px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cbd-countdown p {
+  color: #40534A;
+  font-size: 11px;
+  margin: 0;
+}
+
+/* CURRENT BID */
+
+.cbd-current-bid {
+  margin-top: 13px;
+  padding: 17px;
+  border: 1px solid #B7DCC5;
+  background: #E6F3E9;
+  border-radius: 11px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cbd-current-bid span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #245C40;
+  letter-spacing: 0.5px;
+}
+
+.cbd-current-bid h2 {
+  color: #087D4A;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 6px 0;
+}
+
+.cbd-current-bid p {
+  color: #315D45;
+  font-size: 11px;
+  margin: 0;
+}
+
+.cbd-trophy {
+  height: 43px;
+  width: 43px;
+  background: #D0EAD8;
+  color: #087D4A;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* TABS */
+
+.cbd-tabs {
+  display: flex;
+  margin-top: 20px;
+  border-bottom: 1px solid #D0DDD4;
+  gap: 5px;
+}
+
+.cbd-tabs button {
+  flex: 1;
+  padding: 11px 5px;
+  background: transparent;
+  border: none;
+  color: #40534A;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+
+.cbd-tabs button.active {
+  color: #087D4A;
+  border-bottom-color: #159B68;
+}
+
+/* SECTION HEADING */
+
+.cbd-section {
+  margin-top: 17px;
+}
+
+.cbd-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cbd-section-heading h3 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #172A26;
+  margin: 0;
+}
+
+.cbd-text-button {
+  background: transparent;
+  border: none;
+  color: #087D4A;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cbd-description {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #40534A;
+  margin: 0 0 12px;
+}
+
+.cbd-ai-label {
+  background: #DDF2E5;
+  color: #087D4A;
+  padding: 5px 8px;
+  font-size: 9px;
+  font-weight: 800;
+  border-radius: 5px;
+}
+
+/* DEVELOPER INFORMATION */
+
+.cbd-developer-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cbd-avatar {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  background: #DCEDE2;
+  color: #17643F;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cbd-developer-info h4 {
+  font-size: 12px;
+  font-weight: 800;
+  color: #172A26;
+  margin: 0 0 4px;
+}
+
+.cbd-developer-info span {
+  font-size: 10px;
+  color: #40534A;
+}
+
+/* BID CARD */
+
+.cbd-bid-card {
+  background: #FFFFFF;
+  border: 1px solid #DCE5DF;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cbd-bid-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.cbd-bid-right strong {
+  color: #172A26;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cbd-lowest-tag {
+  font-size: 9px;
+  color: #087D4A;
+  font-weight: 800;
+  background: #E0F2E6;
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+
+.cbd-bid-actions {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #E6ECE8;
+  padding-top: 9px;
+}
+
+.cbd-bid-actions button {
+  background: transparent;
+  border: none;
+  color: #087D4A;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* MATCHED DEVELOPERS */
+
+.cbd-match-card {
+  background: #FFFFFF;
+  border: 1px solid #DCE5DF;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.cbd-match-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cbd-match-score {
+  color: #087D4A;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.cbd-match-score span {
+  display: block;
+  color: #40534A;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.cbd-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.cbd-skills span {
+  background: #EAF2EC;
+  color: #294B39;
+  border: 1px solid #D5E4D9;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.cbd-match-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #E6ECE8;
+}
+
+.cbd-match-footer span {
+  color: #40534A;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cbd-match-footer button {
+  background: transparent;
+  border: none;
+  color: #087D4A;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* EMPTY STATE AND FOOTER */
+
+.cbd-empty {
+  background: #FFFFFF;
+  border: 1px dashed #A8B9AE;
+  border-radius: 9px;
+  padding: 25px 10px;
+  text-align: center;
+  color: #40534A;
+  font-size: 12px;
+}
+
+.cbd-footer {
+  margin-top: 18px;
+  padding: 13px;
+  background: #E4ECE6;
+  border-radius: 9px;
+}
+
+.cbd-footer p {
+  color: #294638;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 0;
+}
+
+/* RESPONSIVE: TABLET */
+
+@media (max-width: 900px) {
+  .client-bidding-drawer {
+    width: 60%;
+    min-width: 340px;
+  }
+}
+
+/* RESPONSIVE: MOBILE */
+
+@media (max-width: 600px) {
+  .cbd-overlay {
+    justify-content: center;
+  }
+
+  .client-bidding-drawer {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 100%;
+  }
+
+  .cbd-header {
+    padding: 16px;
+  }
+
+  .cbd-content {
+    padding: 13px;
+  }
+
+  .cbd-amount-card h3 {
+    font-size: 17px;
+  }
+
+  .cbd-countdown h2 {
+    font-size: 25px;
+  }
+}
+
+
+
+/* Bid status and proposal */
+.cbd-bid-status {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.cbd-bid-status strong {
+  color: #0f766e;
+}
+
+.cbd-proposal {
+  margin-top: 14px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.cbd-proposal span {
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.cbd-proposal p {
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* Accept and reject */
+.cbd-review-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cbd-review-actions button {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cbd-accept-button {
+  color: white;
+  background: #059669;
+  border: 1px solid #059669;
+}
+
+.cbd-accept-button:hover {
+  background: #047857;
+}
+
+.cbd-reject-button {
+  color: #dc2626;
+  background: white;
+  border: 1px solid #fecaca;
+}
+
+.cbd-reject-button:hover {
+  background: #fef2f2;
+}
+
+.cbd-review-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* API feedback */
+.cbd-message {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.cbd-success {
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.cbd-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}

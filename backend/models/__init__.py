@@ -15,22 +15,13 @@ class User(db.Model):
 
     id = db.Column(db.String(50), primary_key=True)
     name = db.Column(db.String(120), nullable=False)
-    email = db.Column(
-        db.String(255),
-        unique=True,
-        nullable=False,
-        index=True
-    )
+    email = db.Column(db.String(255), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(255), nullable=True)
     role = db.Column(db.String(20), nullable=False)
 
-    # Common registration details
     phone = db.Column(db.String(20), nullable=True)
-
-    # Additional Client and Developer registration details
     profile = db.Column(db.JSON, nullable=False, default=dict)
 
-    # Developer details
     skills = db.Column(db.JSON, nullable=False, default=list)
     experience_years = db.Column(db.Integer, nullable=False, default=0)
     rating = db.Column(db.Float, nullable=False, default=0)
@@ -41,7 +32,6 @@ class User(db.Model):
         default=utc_now
     )
 
-    # Relationships
     client_projects = db.relationship(
         "Project",
         foreign_keys="Project.client_id",
@@ -114,7 +104,6 @@ class Project(db.Model):
         default=utc_now
     )
 
-    # Relationships
     client = db.relationship(
         "User",
         foreign_keys=[client_id],
@@ -176,7 +165,6 @@ class Bid(db.Model):
         default=list
     )
 
-    # Relationships
     project = db.relationship(
         "Project",
         back_populates="bids"
@@ -245,7 +233,6 @@ class Message(db.Model):
         default=utc_now
     )
 
-    # Relationships
     sender = db.relationship(
         "User",
         foreign_keys=[sender_id]
@@ -308,7 +295,6 @@ class Review(db.Model):
         default=utc_now
     )
 
-    # Relationships
     project = db.relationship(
         "Project",
         back_populates="review"
@@ -324,4 +310,40 @@ class Review(db.Model):
         "User",
         foreign_keys=[developer_id],
         back_populates="reviews_received"
+    )
+
+
+class Notification(db.Model):
+    __tablename__ = "notifications"
+
+    id = db.Column(db.String(50), primary_key=True)
+
+    recipient_id = db.Column(
+        db.String(50),
+        db.ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    project_id = db.Column(
+        db.String(50),
+        db.ForeignKey("projects.id"),
+        nullable=False,
+        index=True
+    )
+
+    title = db.Column(db.String(200), nullable=False)
+    message = db.Column(db.Text, nullable=False)
+
+    is_read = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False,
+        index=True
+    )
+
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        default=utc_now,
+        nullable=False
     )

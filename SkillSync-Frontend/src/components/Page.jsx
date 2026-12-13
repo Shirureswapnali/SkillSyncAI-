@@ -67,18 +67,10 @@ export function ProjectLink({ project }) {
         </p>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-4 flex items-center justify-between gap-2">
         {project.budget && (
           <span className="text-sm font-bold text-emerald-700">
             {project.budget}
-          </span>
-        )}
-
-        {project.skills && (
-          <span className="text-xs text-slate-500">
-            {Array.isArray(project.skills)
-              ? project.skills.slice(0, 3).join(' · ')
-              : project.skills}
           </span>
         )}
       </div>
